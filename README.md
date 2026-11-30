@@ -6,7 +6,6 @@
 Группа сейчас зашита в коде в `update_timetable.py`:
 - ID: `21033`
 - Имя: `А/СОПИ-24-1`
-- Часовой пояс расписания: `Asia/Vladivostok`
 
 Расписание обновляется ежедневно в 01:00 по Владивостоку. Поэтому каждый день пары актуальные.\
 https://nichevone.github.io/vvsu-attendance-helper.github.io/
