@@ -53,6 +53,8 @@ input[type="text"]:focus, .report-text:focus { outline: 2px solid #477de0; outli
 .attendance-toggle button.present.acti2ve { background: #174b39; color: #8ce2b7; }
 .attendance-toggle button.absent.active { background: #542b31; color: #ffaaa5; }
 .attendance-toggle button:not(.active):hover { background: #2a303b; }
+.attendance-toggle.unknown { opacity: 0.45; filter: grayscale(1); }
+.attendance-toggle.unknown button.active { background: transparent; color: inherit; }
 .no-lessons { color: #aeb5c2; font-size: 13px; padding: 16px 0 0; }
 .report-panel { margin-top: 20px; }
 .report-text { display: block; width: 100%; min-height: 210px; margin-top: 16px; padding: 14px; resize: vertical; border: 1px solid #363e4c; border-radius: 10px; background: #11151c; color: #e4e8f0; font: 14px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
