@@ -192,33 +192,21 @@ function renderAttendance() {
   const rows = state.students.map((name, studentIndex) => {
     const buttons = lessons.map((lesson, lessonIndex) => {
       const key = lessonKey(lesson, lessonIndex);
-      const present = state.attendance[key]?.[name] === true;
+      const status = state.attendance[key]?.[name];
+      const present = status === true;
+      const absent = status === false;
+      const unknown = status === undefined;
 
       return `
-      <div
-      class="attendance-toggle"
+      <div class="attendance-toggle ${unknown ? 'unknown' : ''}" 
       role="group"
-      aria-label="Посещаемость: ${escapeHtml(name)}, пара ${lessonIndex + 1}"
-      >
-      <button
-      type="button"
-      class="present ${present ? 'active' : ''}"
-      data-lesson="${lessonIndex}"
-      data-student="${studentIndex}"
-      data-value="present"
-      aria-label="Пара ${lessonIndex + 1}: +"
-      aria-pressed="${present}"
-      >+</button>
-
-      <button
-      type="button"
-      class="absent ${!present ? 'active' : ''}"
-      data-lesson="${lessonIndex}"
-      data-student="${studentIndex}"
-      data-value="absent"
-      aria-label="Пара ${lessonIndex + 1}: N"
-      aria-pressed="${!present}"
-      >N</button>
+      aria-label="Посещаемость: ${escapeHtml(name)}, пара ${lessonIndex + 1}">
+      <button type="button" class="present ${present ? 'active' : ''}"
+        data-lesson="${lessonIndex}" data-student="${studentIndex}"
+        data-value="present" aria-pressed="${present}">+</button>
+      <button type="button" class="absent ${absent ? 'active' : ''}"
+        data-lesson="${lessonIndex}" data-student="${studentIndex}"
+        data-value="absent" aria-pressed="${absent}">N</button>
       </div>
       `;
     }).join('');
@@ -309,7 +297,15 @@ function toggleAttendance(button) {
   const key = lessonKey(lesson, lessonIndex);
 
   state.attendance[key] ||= {};
-  state.attendance[key][name] = button.dataset.value === 'present';
+
+  const value = button.dataset.value === 'present';
+  const current = state.attendance[key][name];
+
+  if (current === value) {
+    delete state.attendance[key][name];
+  } else {
+    state.attendance[key][name] = value;
+  }
 
   saveState();
   renderAttendance();
