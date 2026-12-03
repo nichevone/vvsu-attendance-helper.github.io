@@ -264,13 +264,21 @@ function makeReport() {
 
     const absent = state.students.filter(
       name => state.attendance[key]?.[name] !== true
-    );
+  );
 
     lines.push('');
-    lines.push(title);
+    lines.push(`${title}:`);
 
     if (absent.length) {
-      lines.push(`${absent.join(',\n')}`);
+      absent.forEach(name => {
+        const status = state.attendance[key]?.[name];
+
+        if (status === undefined) {
+          lines.push(`${name} (?)`);
+        } else {
+          lines.push(name);
+        }
+      });
     } else {
       lines.push('Были все');
     }
