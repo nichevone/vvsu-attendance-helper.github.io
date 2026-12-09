@@ -3,7 +3,6 @@ name: Update today's timetable
 
 on:
   schedule:
-    # 13:00 UTC
     - cron: '23 14 * * *'
   workflow_dispatch:
 
