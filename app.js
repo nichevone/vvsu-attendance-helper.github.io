@@ -270,15 +270,12 @@ function makeReport() {
     lines.push(`${title}:`);
 
     if (absent.length) {
-      absent.forEach(name => {
+      const names = absent.map(name => {
         const status = state.attendance[key]?.[name];
-
-        if (status === undefined) {
-          lines.push(`${name} (?)`);
-        } else {
-          lines.push(name);
-        }
+        return status === undefined ? `${name} (?)` : name;
       });
+
+      lines.push(names.join(',\n'));
     } else {
       lines.push('Были все');
     }
