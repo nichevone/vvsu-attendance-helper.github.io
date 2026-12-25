@@ -11,6 +11,9 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
 GROUP_ID = "21033"
 GROUP_NAME = "А/СОПИ-24-1"
 BASE_URL = "https://www.vvsu.ru/timetable/"
@@ -53,6 +56,10 @@ def main() -> None:
         "Referer": BASE_URL,
         "Origin": "https://www.vvsu.ru",
     })
+
+    retry = Retry(total=5, connect=5, backoff_factor=2,
+              status_forcelist=[429, 500, 502, 503, 504])
+    session.mount("https://", HTTPAdapter(max_retries=retry))
 
     page = session.get(BASE_URL, timeout=30)
     page.raise_for_status()
